@@ -1,24 +1,107 @@
 # Diecko Browser
 
-Diecko es un navegador rápido, seguro y ligero basado en Chromium. Está construido con Electron para ofrecer una experiencia fluida de escritorio sin añadir complejidad innecesaria.
+Diecko es un navegador moderno, rápido, seguro y ligero basado en **Chromium**. Está construido con **Electron** para ofrecer una experiencia de navegación cómoda, ágil y eficiente directamente desde Windows.
 
-## Por qué elegir Diecko
+Su objetivo es combinar la potencia de un navegador basado en tecnologías web con una interfaz limpia y herramientas pensadas para proteger tu privacidad. Diecko ofrece una experiencia sencilla desde el primer momento: abre pestañas, navega por Internet, instala tus extensiones favoritas y limpia tu actividad con un solo clic.
 
-- **Ligero:** diseñado para ocupar poco espacio y utilizar recursos de forma eficiente.
-- **Rápido:** navegación ágil con pestañas, carga web fluida y una interfaz optimizada.
-- **Seguro:** ejecuta el contenido web aislado, mantiene Node.js fuera de las páginas y controla los enlaces y canales internos.
-- **Compatible con extensiones de Chrome:** permite instalar y gestionar extensiones de Chrome desde el Chrome Web Store o cargar extensiones locales.
-- **Más privacidad:** incluye un botón para borrar datos de navegación y limpiar mucha de la información de actividad que recopila Windows, como el historial reciente de Timeline y las listas de acceso rápido.
+---
 
-## Características
+## ⚡ Rápido
 
-- Pestañas y navegación por pestañas.
-- Gestor de extensiones de Chrome.
-- Soporte para extensiones descargadas desde el Chrome Web Store.
-- Carga de extensiones Chromium locales.
-- Descargas integradas.
-- Borrado rápido de rastros de navegación y actividad de Windows.
+Diecko está diseñado para responder con rapidez y mantener una navegación fluida.
+
+- Apertura y cambio ágil entre pestañas.
+- Interfaz moderna y optimizada.
+- Acceso directo a motores de búsqueda.
+- Administración sencilla de la página de inicio.
+- Navegación web basada en el motor Chromium.
+- Descargas integradas dentro del navegador.
+
+Puedes realizar búsquedas, abrir enlaces y organizar varias páginas a la vez sin perder velocidad ni claridad.
+
+---
+
+## 🪶 Ligero
+
+Diecko busca ser una opción práctica y poco pesada para el equipo.
+
+- Aplicación de escritorio sencilla de instalar.
+- Interfaz minimalista sin elementos innecesarios.
+- Instalador NSIS independiente para Windows.
+- Recursos optimizados para mantener el navegador fácil de usar.
+- Preparado para instalarse en el equipo desde un paquete Windows.
+
+Diecko ofrece las funciones esenciales de navegación sin convertir la experiencia en algo complicado o recargado.
+
+---
+
+## 🔒 Seguro y privado
+
+La seguridad y la privacidad son una parte importante de Diecko.
+
+- Contenido web ejecutado en vistas aisladas y con sandbox.
+- Node.js deshabilitado dentro de las páginas web.
+- Los canales internos están limitados por una lista de permisos.
+- Los enlaces externos pasan por controles antes de abrirse.
+- Las funciones sensibles solo están disponibles desde el interfaz autorizado del navegador.
+- Incluye herramientas para borrar datos almacenados durante la navegación.
+
+Este enfoque ayuda a reducir la exposición del navegador y mantener separada la interfaz principal del contenido web cargado.
+
+---
+
+## 🧩 Extensiones de Chrome
+
+Diecko permite usar extensiones compatibles con Chromium y Chrome.
+
+- Gestiona extensiones desde el administrador integrado.
+- Instala extensiones desde el **Chrome Web Store**.
+- Carga extensiones Chromium locales sin necesidad de publicar una versión nueva.
+- Activa o desactiva extensiones desde el gestor.
+- Elimina extensiones que ya no quieras usar.
+- Abre las páginas de opciones disponibles para cada extensión.
+
+Gracias a esta compatibilidad, puedes personalizar Diecko con bloqueadores de anuncios, herramientas de productividad, gestores de contraseñas y muchas otras extensiones compatibles.
+
+---
+
+## 🧹 Botón para borrar rastros y actividad
+
+Diecko incluye una función especial para limpiar información almacenada durante el uso del navegador y parte de la actividad que recopila Windows.
+
+Con un botón puedes eliminar:
+
+- Datos de navegación y almacenamiento de las sesiones web.
+- Cookies y datos temporales del navegador.
+- Caché, almacenamiento local y información relacionada con la navegación.
+- Archivos de la caché de actividades de Windows.
+- Archivos de destinos automáticos y destinos personalizados usados por Windows.
+- Historial reciente y listas de acceso rápido utilizadas por el sistema.
+
+Esta herramienta es especialmente útil si compartes el ordenador, necesitas borrar rápidamente rastros de tu actividad o quieres recuperar una experiencia más limpia y privada.
+
+> ⚠️ La limpieza elimina datos locales. Comprueba qué información quieres conservar antes de utilizarla.
+
+---
+
+## 🌐 Funciones principales
+
+- Navegador basado en Chromium.
+- Compatibilidad con extensiones de Chrome y Chromium.
+- Sistema de pestañas.
+- Barra de navegación con botones de atrás y adelante.
+- Recarga y detención de carga.
+- Cambio de motor de búsqueda.
+- Configuración de página de inicio.
+- Panel para administrar extensiones.
+- Instalación de extensiones locales.
+- Descargas desde páginas web.
+- Apertura segura de enlaces.
+- Limpieza de rastros de navegación y actividad de Windows.
 - Instalador sencillo para Windows.
+- Interfaz oscura moderna.
+
+---
 
 ## Desarrollo
 
