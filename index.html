@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Diecko Browser: un navegador ultrarrápido, privado y ultraseguro, diseñado para consumir hasta 3 veces menos memoria RAM.">
+
+  <title>Diecko Browser — Navega sin límites</title>
+
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg-secondary: #0e1420;
+      --blue: #087cff;
+      --cyan: #00c8ff;
+      --text: #f4f7fc;
+      --muted: #929caf;
+      --border: rgba(255,255,255,0.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(0,115,255,.16), transparent 48%),
+        radial-gradient(ellipse at 85% 85%, rgba(0,195,255,.07), transparent 35%);
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .16;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 45px 45px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVEGACIÓN */
+
+    .navbar {
+      width: 100%;
+      max-width: 1200px;
+      height: 85px;
+      margin: auto;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -.5px;
+    }
+
+    .brand img {
+      width: 39px;
+      height: 39px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .github-link {
+      padding: 10px 17px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: white;
+      transition: .25s ease;
+    }
+
+    .github-link:hover {
+      border-color: var(--blue);
+      background: rgba(0,124,255,.1);
+    }
+
+    /* HERO */
+
+    .hero {
+      max-width: 1050px;
+      min-height: 720px;
+      margin: 0 auto;
+      padding: 85px 25px 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 15px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(0,170,255,.23);
+      border-radius: 30px;
+      background: rgba(0,124,255,.075);
+      color: #8dccff;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00d9a0;
+      box-shadow: 0 0 12px #00d9a0;
+      animation: pulse 2s infinite;
+    }
+
+    .logo-container {
+      position: relative;
+      margin-bottom: 23px;
+      animation: appear 1s ease both;
+    }
+
+    .logo-glow {
+      position: absolute;
+      inset: 12%;
+      background: rgba(0,120,255,.32);
+      filter: blur(55px);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .hero-logo {
+      width: 155px;
+      height: 155px;
+      object-fit: contain;
+      border-radius: 28px;
+      filter: drop-shadow(0 0 32px rgba(0,120,255,.17));
+    }
+
+    h1 {
+      font-size: clamp(43px, 7vw, 76px);
+      font-weight: 850;
+      letter-spacing: -4px;
+      line-height: 1.08;
+      margin-bottom: 23px;
+      animation: appear .8s .1s ease both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #00c8ff 5%, #087cff 55%, #746bff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .description {
+      max-width: 690px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+      font-weight: 400;
+      animation: appear .8s .2s ease both;
+    }
+
+    .description strong {
+      color: #e5f3ff;
+      font-weight: 650;
+    }
+
+    /* BOTÓN */
+
+    .button-container {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      animation: appear .8s .3s ease both;
+    }
+
+    .download-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      padding: 19px 36px;
+      min-width: 260px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 13px;
+      background: linear-gradient(110deg, #087cff, #0061db 60%, #0755bd);
+      color: white;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: .15px;
+      box-shadow:
+        0 10px 35px rgba(0,110,255,.25),
+        inset 0 1px 0 rgba(255,255,255,.22);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      overflow: hidden;
+    }
+
+    .download-button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      transform: skewX(-25deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+      transition: left .65s ease;
+    }
+
+    .download-button:hover {
+      transform: translateY(-5px) scale(1.025);
+      filter: brightness(1.12);
+      box-shadow:
+        0 17px 45px rgba(0,110,255,.42),
+        0 0 35px rgba(0,160,255,.15);
+    }
+
+    .download-button:hover::before {
+      left: 150%;
+    }
+
+    .download-button:active {
+      transform: translateY(-1px) scale(.99);
+    }
+
+    .download-icon {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .button-caption {
+      color: #68758a;
+      font-size: 12px;
+      letter-spacing: .4px;
+    }
+
+    /* CARACTERÍSTICAS */
+
+    .features {
+      width: 100%;
+      max-width: 1020px;
+      margin-top: 105px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      animation: appear .9s .4s ease both;
+    }
+
+    .feature {
+      padding: 25px 22px;
+      min-height: 170px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      text-align: left;
+      transition: .3s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,145,255,.4);
+      background: rgba(0,124,255,.055);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 17px;
+      border-radius: 10px;
+      background: rgba(0,124,255,.13);
+      color: #36a5ff;
+    }
+
+    .feature-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* MEMORIA */
+
+    .performance {
+      max-width: 850px;
+      margin: 100px auto 110px;
+      padding: 0 25px;
+      text-align: center;
+    }
+
+    .performance h2 {
+      font-size: clamp(27px, 4vw, 39px);
+      letter-spacing: -1.5px;
+      margin-bottom: 17px;
+    }
+
+    .performance p {
+      max-width: 650px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .memory-number {
+      display: block;
+      margin: 30px 0 8px;
+      font-size: clamp(55px, 10vw, 90px);
+      font-weight: 850;
+      letter-spacing: -5px;
+      background: linear-gradient(100deg, #00c8ff, #087cff, #7770ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .memory-label {
+      color: #aab8ca;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 27px 25px;
+      background: rgba(0,0,0,.15);
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: #728096;
+      font-size: 12px;
+    }
+
+    .footer-brand {
+      color: #dce8f8;
+      font-weight: 700;
+    }
+
+    .footer-content a:hover {
+      color: #4daaff;
+    }
+
+    /* ANIMACIONES */
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 12px #00d9a0; }
+      50% { opacity: .55; box-shadow: 0 0 4px #00d9a0; }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 700px) {
+      .navbar {
+        height: 72px;
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        gap: 13px;
+      }
+
+      .nav-links > a:first-child {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      .hero-logo {
+        width: 125px;
+        height: 125px;
+      }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .description {
+        font-size: 15px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        margin-top: 75px;
+      }
+
+      .feature {
+        min-height: auto;
+      }
+
+      .performance {
+        margin: 75px auto;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <header class="navbar">
+    <a href="#" class="brand" aria-label="Diecko Browser - Inicio">
+      <img
+        src="https://private-user-images.githubusercontent.com/240171647/730607573-db1a62b0-6c72-48c5-b709-2b3aa657504e.png"
+        alt="Logotipo de Diecko Browser"
+      >
+      <span>Diecko Browser</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#caracteristicas">Características</a>
+      <a href="https://github.com/elminecrftiano-source/Diecko-Browser/"
+         class="github-link"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- PRESENTACIÓN -->
+    <section class="hero">
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Una nueva forma de navegar
+      </div>
+
+      <div class="logo-container">
+        <div class="logo-glow"></div>
+        <img
+          class="hero-logo"
+          src="https://private-user-images.githubusercontent.com/240171647/730607573-db1a62b0-6c72-48c5-b709-2b3aa657504e.png"
+          alt="Isotipo oficial de Diecko Browser"
+        >
+      </div>
+
+      <h1>
+        Navega más.<br>
+        <span class="gradient-text">Consume menos.</span>
+      </h1>
+
+      <p class="description">
+        Descubre <strong>Diecko Browser</strong>, el navegador diseñado para
+        ofrecerte una experiencia ultrarrápida, ultrasegura y privada.
+        Optimizado para consumir <strong>hasta 3 veces menos memoria RAM</strong>
+        que los navegadores convencionales.
+        Más velocidad, menos recursos y el control en tus manos.
+      </p>
+
+      <div class="button-container">
+        <a
+          class="download-button"
+          href="https://github.com/elminecrftiano-source/Diecko-Browser/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 17v3h14v-3"></path>
+          </svg>
+          Descargar Diecko
+        </a>
+
+        <span class="button-caption">
+          Consulta las versiones disponibles en GitHub
+        </span>
+      </div>
+
+      <!-- CARACTERÍSTICAS -->
+      <div class="features" id="caracteristicas">
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m13 2-3 9h8L9 22l2-9H4l9-11z"></path>
+            </svg>
+          </div>
+          <h3>Velocidad optimizada</h3>
+          <p>
+            Diseñado para ofrecer una navegación fluida, ligera y rápida,
+            sin procesos innecesarios.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+              <path d="M12 14v3"></path>
+            </svg>
+          </div>
+          <h3>Privacidad y seguridad</h3>
+          <p>
+            Una experiencia centrada en la privacidad y en una navegación
+            más protegida.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="M7 9h10M7 13h6M7 16h3"></path>
+            </svg>
+          </div>
+          <h3>Menos consumo de RAM</h3>
+          <p>
+            Una arquitectura enfocada en aprovechar mejor los recursos
+            de tu ordenador.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RENDIMIENTO -->
+    <section class="performance">
+      <h2>Tu ordenador merece algo mejor.</h2>
+
+      <p>
+        Olvídate de navegadores innecesariamente pesados.
+        Diecko Browser apuesta por una experiencia eficiente,
+        con un diseño pensado para sacar más partido a tu equipo.
+      </p>
+
+      <span class="memory-number">3×</span>
+
+      <span class="memory-label">
+        Menos memoria RAM · Objetivo de optimización
+      </span>
+
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="footer-content">
+      <span class="footer-brand">© 2026 Diecko Browser</span>
+
+      <span>
+        Creado para navegar sin límites.
+      </span>
+
+      <a
+        href="https://github.com/elminecrftiano-source/Diecko-Browser/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Ver proyecto en GitHub ↗
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
