@@ -133,4 +133,4 @@ Seguridad
 
 ---
 
-> **⚠️ Aviso importante:** Recuerda quitarle la extensión `.txt` al index.html.txt para dejarlo como index.html
+> **⚠️ Aviso importante:** Recuerda CAMBIA EL text.txt por index.html
