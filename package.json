@@ -1,0 +1,45 @@
+{
+  "name": "diecko",
+  "version": "1.1.0",
+  "description": "Diecko Privacy Browser with Extension Manager and Windows Trace Cleaner",
+  "author": "Diecko",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elminecrftiano-source/Diecko-Browser.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "^26.0.0"
+  },
+  "dependencies": {
+    "electron-chrome-extensions": "^4.10.0",
+    "electron-chrome-web-store": "^0.13.0"
+  },
+  "build": {
+    "appId": "com.diecko.browser",
+    "productName": "Diecko",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/diecko.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
