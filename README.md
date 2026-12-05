@@ -1,5 +1,6 @@
 # Diecko Browser
 <img width="1306" height="834" alt="imagen" src="https://github.com/user-attachments/assets/db1a62b0-6c72-48c5-b709-2b3aa657504e" />
+
 Diecko es un navegador moderno, rápido, seguro y ligero basado en **Chromium**. Está construido con **Electron** para ofrecer una experiencia de navegación cómoda, ágil y eficiente directamente desde Windows.
 
 Su objetivo es combinar la potencia de un navegador basado en tecnologías web con una interfaz limpia y herramientas pensadas para proteger tu privacidad. Diecko ofrece una experiencia sencilla desde el primer momento: abre pestañas, navega por Internet, instala tus extensiones favoritas y limpia tu actividad con un solo clic.
@@ -110,20 +111,26 @@ Requisitos: Windows 10/11 y Node.js 20 o posterior.
 ```powershell
 npm ci
 npm start
-```
 
-## Compilar el instalador
+Compilar el instalador
+PowerShell
 
-```powershell
 npm run dist
-```
 
-El instalador NSIS se genera en `dist/`.
+El instalador NSIS se genera en dist/.
+Seguridad
 
-## Seguridad
+    El contenido web se ejecuta en vistas de invitado con sandbox.
 
-- El contenido web se ejecuta en vistas de invitado con sandbox.
-- Node.js permanece deshabilitado en los renderizadores web.
-- Los canales IPC principales validan el remitente.
-- Las descargas y enlaces externos usan protocolos permitidos.
-- Las extensiones se cargan desde carpetas locales o el Chrome Web Store.
+    Node.js permanece deshabilitado en los renderizadores web.
+
+    Los canales IPC principales validan el remitente.
+
+    Las descargas y enlaces externos usan protocolos permitidos.
+
+    Las extensiones se cargan desde carpetas locales o el Chrome Web Store.
+
+
+---
+
+> **⚠️ Aviso importante:** Recuerda quitarle la extensión `.txt` al index.html.txt para dejarlo como index.html
