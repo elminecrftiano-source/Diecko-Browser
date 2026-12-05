@@ -1,4 +1,3 @@
-# Diecko-Browser
 # Diecko Browser
 
 Diecko es un navegador rápido, seguro y ligero basado en Chromium. Está construido con Electron para ofrecer una experiencia fluida de escritorio sin añadir complejidad innecesaria.
