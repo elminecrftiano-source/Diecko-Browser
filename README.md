@@ -1,9 +1,8 @@
 # Diecko Browser
-
+<img width="1306" height="834" alt="imagen" src="https://github.com/user-attachments/assets/db1a62b0-6c72-48c5-b709-2b3aa657504e" />
 Diecko es un navegador moderno, rápido, seguro y ligero basado en **Chromium**. Está construido con **Electron** para ofrecer una experiencia de navegación cómoda, ágil y eficiente directamente desde Windows.
 
 Su objetivo es combinar la potencia de un navegador basado en tecnologías web con una interfaz limpia y herramientas pensadas para proteger tu privacidad. Diecko ofrece una experiencia sencilla desde el primer momento: abre pestañas, navega por Internet, instala tus extensiones favoritas y limpia tu actividad con un solo clic.
-<img width="1306" height="834" alt="imagen" src="https://github.com/user-attachments/assets/db1a62b0-6c72-48c5-b709-2b3aa657504e" />
 
 ---
 
