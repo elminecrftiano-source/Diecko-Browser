@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <title>Gestor de Extensiones - Diecko</title>
+  <link rel="icon" type="image/x-icon" href="assets/diecko.ico" />
+  <style>
+    :root {
+      --bg-main: #121214;
+      --bg-bar: #1c1c1f;
+      --bg-elevated: #25252a;
+      --border: #2e2e32;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 22px;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background-color: var(--bg-bar);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .btn.primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #081c15;
+      font-weight: 600;
+    }
+
+    .btn.primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      color: var(--danger);
+    }
+
+    .btn.danger:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .install-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--bg-bar);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+    }
+
+    .install-box input {
+      flex: 1;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      outline: none;
+      font-size: 13px;
+    }
+
+    .install-box input:focus {
+      border-color: var(--accent);
+    }
+
+    #status-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    #status-banner.visible {
+      display: block;
+    }
+
+    #status-banner.error {
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    #status-banner.success {
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .extension-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .extension-card {
+      background-color: var(--bg-bar);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .extension-card.disabled {
+      opacity: 0.68;
+    }
+
+    .extension-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .extension-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .extension-title-row h3 {
+      margin: 0;
+      font-size: 15.5px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: var(--bg-main);
+    }
+
+    .badge.enabled {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .extension-meta {
+      margin: 0 0 4px 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .extension-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #d4d4d8;
+    }
+
+    .extension-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .empty-message {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-bar);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Gestor de Extensiones</h1>
+    <div class="toolbar">
+      <button class="btn primary" id="open-cws-btn">Abrir Chrome Web Store</button>
+      <button class="btn" id="install-unpacked-btn">Cargar carpeta local...</button>
+      <button class="btn" id="refresh-btn">Actualizar</button>
+    </div>
+  </div>
+
+  <form class="install-box" id="cws-install-form">
+    <input id="cws-input" type="text" placeholder="Pega una URL de Chrome Web Store o ID de extensión (ej. ddkjiahejlhfcafbddmgiahcphecmpfh)..." />
+    <button class="btn primary" id="cws-install-btn" type="submit">Instalar por ID/URL</button>
+  </form>
+
+  <div id="status-banner"></div>
+
+  <div id="extension-list-container" class="extension-list"></div>
+
+  <script>
+    const container = document.getElementById('extension-list-container');
+    const statusBanner = document.getElementById('status-banner');
+    const cwsForm = document.getElementById('cws-install-form');
+    const cwsInput = document.getElementById('cws-input');
+    const cwsInstallBtn = document.getElementById('cws-install-btn');
+
+    let statusTimer = null;
+
+    function setStatus(message, type = 'success') {
+      statusBanner.textContent = message;
+      statusBanner.className = `visible ${type}`;
+      if (statusTimer) clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        statusBanner.className = '';
+      }, 4500);
+    }
+
+    function createBadge(text, className = '') {
+      const span = document.createElement('span');
+      span.className = `badge ${className}`.trim();
+      span.textContent = text;
+      return span;
+    }
+
+    async function loadExtensions() {
+      container.textContent = '';
+      const loading = document.createElement('p');
+      loading.className = 'empty-message';
+      loading.textContent = 'Cargando extensiones...';
+      container.appendChild(loading);
+
+      try {
+        const extensions = await window.extensionManager.listExtensions();
+        container.textContent = '';
+
+        if (!extensions || extensions.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'empty-message';
+          empty.textContent = 'No hay extensiones instaladas. Puedes instalarlas desde Chrome Web Store o cargar una carpeta local.';
+          container.appendChild(empty);
+          return;
+        }
+
+        for (const ext of extensions) {
+          const card = document.createElement('div');
+          card.className = `extension-card${ext.enabled ? '' : ' disabled'}`;
+
+          const info = document.createElement('div');
+          info.className = 'extension-info';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'extension-title-row';
+
+          const h3 = document.createElement('h3');
+          h3.textContent = ext.name;
+          titleRow.appendChild(h3);
+
+          titleRow.appendChild(createBadge(ext.enabled ? 'Activa' : 'Deshabilitada', ext.enabled ? 'enabled' : ''));
+          titleRow.appendChild(createBadge(`MV${ext.manifestVersion || 3}`));
+          titleRow.appendChild(createBadge(ext.source === 'store' ? 'Chrome Web Store' : ext.source === 'factory' ? 'Fábrica' : 'Local'));
+
+          const meta = document.createElement('p');
+          meta.className = 'extension-meta';
+          meta.textContent = `Versión: ${ext.version} | ID: ${ext.id}`;
+
+          const desc = document.createElement('p');
+          desc.className = 'extension-desc';
+          desc.textContent = ext.description || 'Sin descripción.';
+
+          info.appendChild(titleRow);
+          info.appendChild(meta);
+          info.appendChild(desc);
+
+          const actions = document.createElement('div');
+          actions.className = 'extension-actions';
+
+          if (ext.optionsUrl && ext.enabled) {
+            const optBtn = document.createElement('button');
+            optBtn.className = 'btn';
+            optBtn.textContent = 'Opciones';
+            optBtn.addEventListener('click', async () => {
+              const res = await window.extensionManager.openOptionsPage(ext.id);
+              if (!res.success) setStatus(res.error || 'No se pudo abrir opciones.', 'error');
+            });
+            actions.appendChild(optBtn);
+          }
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.className = 'btn';
+          toggleBtn.textContent = ext.enabled ? 'Deshabilitar' : 'Habilitar';
+          toggleBtn.addEventListener('click', async () => {
+            toggleBtn.disabled = true;
+            const res = await window.extensionManager.toggleExtension(ext.id, !ext.enabled);
+            if (res.success) {
+              setStatus(res.message, 'success');
+              await loadExtensions();
+            } else {
+              setStatus(res.error || 'Error al cambiar estado.', 'error');
+              toggleBtn.disabled = false;
+            }
+          });
+          actions.appendChild(toggleBtn);
+
+          let confirmPending = false;
+          const removeBtn = document.createElement('button');
+          removeBtn.className = 'btn danger';
+          removeBtn.textContent = 'Eliminar';
+          removeBtn.addEventListener('click', async () => {
+            if (!confirmPending) {
+              confirmPending = true;
+              removeBtn.textContent = 'Confirmar eliminación';
+              setTimeout(() => {
+                if (confirmPending) {
+                  confirmPending = false;
+                  removeBtn.textContent = 'Eliminar';
+                }
+              }, 3500);
+              return;
+            }
+            removeBtn.disabled = true;
+            const res = await window.extensionManager.removeExtension(ext.id);
+            if (res.success) {
+              setStatus(res.message, 'success');
+              await loadExtensions();
+            } else {
+              setStatus(res.error || 'Error al eliminar extensión.', 'error');
+              removeBtn.disabled = false;
+            }
+          });
+          actions.appendChild(removeBtn);
+
+          card.appendChild(info);
+          card.appendChild(actions);
+          container.appendChild(card);
+        }
+      } catch (error) {
+        container.textContent = '';
+        const errEl = document.createElement('p');
+        errEl.className = 'empty-message';
+        errEl.textContent = `Error al cargar las extensiones: ${error.message}`;
+        container.appendChild(errEl);
+      }
+    }
+
+    cwsForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = cwsInput.value.trim();
+      if (!val) return;
+      cwsInstallBtn.disabled = true;
+      setStatus('Descargando e instalando extensión desde Chrome Web Store...', 'success');
+      try {
+        const res = await window.extensionManager.installFromWebStore(val);
+        if (res.success) {
+          cwsInput.value = '';
+          setStatus(`Extensión instalada: ${res.name}`, 'success');
+          await loadExtensions();
+        } else {
+          setStatus(res.error || 'No se pudo instalar la extensión.', 'error');
+        }
+      } catch (err) {
+        setStatus(err.message, 'error');
+      } finally {
+        cwsInstallBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('open-cws-btn').addEventListener('click', () => {
+      window.extensionManager.openChromeWebStore();
+    });
+
+    document.getElementById('install-unpacked-btn').addEventListener('click', async () => {
+      const res = await window.extensionManager.installUnpacked();
+      if (res.success) {
+        setStatus(`Extensión local cargada: ${res.name}`, 'success');
+        await loadExtensions();
+      } else if (!res.cancelled && res.error) {
+        setStatus(res.error, 'error');
+      }
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', loadExtensions);
+    window.extensionManager.onExtensionsUpdated(loadExtensions);
+    loadExtensions();
+  </script>
+</body>
+</html>
